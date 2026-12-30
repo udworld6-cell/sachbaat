@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-textsize="normal" data-contrast="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SachBaat – Health Claim Checker</title>
+  <meta name="description" content="SachBaat is an offline-first health claim checker for India. Check WhatsApp health claims in Hindi, Hinglish or English and see a clear verdict with a real source.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/checker.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="./" aria-label="SachBaat – Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M6 7.5A2.5 2.5 0 0 1 8.5 5h11A2.5 2.5 0 0 1 22 7.5v8a2.5 2.5 0 0 1-2.5 2.5H13l-5.5 4.5V18H8.5A2.5 2.5 0 0 1 6 15.5v-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="m10.8 12.4 2.8 2.8 6-6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SachBaat</span>
+          <span class="brand-sub" data-i18n="brand_sub">Health claims, checked.</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="language_label">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi" aria-label="हिंदी">हिं</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-button" aria-label="Switch to dark mode">
+          <span id="theme-icon" class="theme-icon" aria-hidden="true"></span>
+          <span id="theme-label" class="control-label">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="access-bar">
+      <div class="container access-inner">
+        <span class="access-title" data-i18n="display_label">Display</span>
+        <div class="textsize-group" role="group" aria-label="Text size" data-i18n-aria-label="text_size_label">
+          <button type="button" class="size-btn is-active" data-size="normal" aria-pressed="true" aria-label="Normal text" data-i18n-aria-label="text_normal">A</button>
+          <button type="button" class="size-btn" data-size="large" aria-pressed="false" aria-label="Large text" data-i18n-aria-label="text_large">A+</button>
+          <button type="button" class="size-btn" data-size="xlarge" aria-pressed="false" aria-label="Extra large text" data-i18n-aria-label="text_xlarge">A++</button>
+        </div>
+        <button type="button" id="contrast-toggle" class="pill-button" aria-pressed="false">
+          <span class="contrast-mark" aria-hidden="true">◐</span>
+          <span data-i18n="contrast_label">High contrast</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main-content" tabindex="-1">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow" data-i18n="hero_eyebrow">Offline health claim checker</p>
+        <h1 id="hero-title" data-i18n="hero_title">Check a health claim before you believe or forward it.</h1>
+        <p class="hero-lead" data-i18n="hero_lead">Type or paste a claim from WhatsApp or social media. SachBaat finds it in its local evidence base and explains what the science says.</p>
+        <ul class="trust-row" aria-label="App features" data-i18n-aria-label="trust_label">
+          <li class="trust-pill"><span class="trust-dot" aria-hidden="true"></span><span data-i18n="trust_offline">Works offline after first load</span></li>
+          <li class="trust-pill"><span class="trust-dot" aria-hidden="true"></span><span data-i18n="trust_lang">Hindi + English</span></li>
+          <li class="trust-pill"><span class="trust-dot" aria-hidden="true"></span><span data-i18n="trust_privacy">No tracking</span></li>
+        </ul>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Sections" data-i18n-aria-label="tabs_label">
+        <button type="button" class="tab is-active" id="tab-check" role="tab" aria-selected="true" aria-controls="panel-check" data-tab="check" tabindex="0">
+          <span data-i18n="tab_check">Check a claim</span>
+        </button>
+        <button type="button" class="tab" id="tab-myths" role="tab" aria-selected="false" aria-controls="panel-myths" data-tab="myths" tabindex="-1">
+          <span data-i18n="tab_myths">Myth Busters</span>
+        </button>
+      </div>
+
+      <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" tabindex="0">
+        <form id="check-form" class="search-card">
+          <label for="claim-input" class="field-label" data-i18n="check_label">Type or paste a health claim</label>
+          <textarea id="claim-input" name="claim" rows="3" maxlength="500" placeholder="Example: Raat me pani mat piyo" data-i18n-placeholder="check_placeholder" aria-describedby="claim-hint" autocapitalize="sentences" spellcheck="false"></textarea>
+          <div class="field-row">
+            <p id="claim-hint" class="hint" data-i18n="check_hint">You can write in Hindi, Hinglish or English.</p>
+            <button type="submit" id="check-button" class="primary-button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2.2"/>
+                <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span data-i18n="check_button">Check this claim</span>
+            </button>
+          </div>
+        </form>
+
+        <section class="examples" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="section-label" data-i18n="examples_title">Try an example</h2>
+          <div id="example-chips" class="chips"></div>
+        </section>
+
+        <section id="result-region" class="result-region" aria-live="polite" aria-atomic="true" aria-label="Result" data-i18n-aria-label="result_region_label">
+          <article class="result-card welcome-card">
+            <div class="welcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                <path d="M12 3.5 4.5 6.7v5.4c0 4.2 3 7.2 7.5 8.4 4.5-1.2 7.5-4.2 7.5-8.4V6.7L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="m8.6 11.9 2.3 2.3 4.4-4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2 data-i18n="welcome_title">Your answer will appear here.</h2>
+              <p data-i18n="welcome_body">Type a claim above or tap an example. You will see a clear verdict, a simple explanation and a real source.</p>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <section id="panel-myths" role="tabpanel" aria-labelledby="tab-myths" tabindex="0" hidden>
+        <div class="panel-intro">
+          <h2 id="myths-title" data-i18n="myth_title">Myth Busters</h2>
+          <p data-i18n="myth_lead">Browse every claim in the evidence base. Search or filter by category.</p>
+        </div>
+
+        <div class="filter-card">
+          <div class="filter-field">
+            <label for="myth-search" class="field-label" data-i18n="myth_search_label">Search claims</label>
+            <input id="myth-search" type="search" placeholder="Search: haldi, BP, neend, vaccine..." data-i18n-placeholder="myth_search_placeholder" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="filter-field">
+            <label for="category-filter" class="field-label" data-i18n="filter_label">Category</label>
+            <select id="category-filter">
+              <option value="" data-i18n="filter_all">All categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="list-meta">
+          <p id="myth-count" class="result-count" aria-live="polite"></p>
+          <button type="button" id="clear-filters" class="text-button" data-i18n="clear_filters" hidden>Clear filters</button>
+        </div>
+
+        <div id="myth-list" class="myth-list">
+          <p class="empty-state" data-i18n="loading_claims">Loading claims…</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand" data-i18n="footer_built">Built for HackTheCure 2026 by Udipta Patgiri</p>
+      <p class="footer-note" data-i18n="footer_privacy">No accounts. No tracking. Your settings stay on this device.</p>
+      <p class="footer-note" data-i18n="footer_disclaimer">This app gives general health information. It is not a substitute for advice from a doctor or health worker.</p>
+    </div>
+  </footer>
+
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript">SachBaat needs JavaScript to check claims. Please turn on JavaScript and reload the page.</p>
+  </noscript>
+</body>
+</html>

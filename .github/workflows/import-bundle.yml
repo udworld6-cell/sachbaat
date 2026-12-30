@@ -1,0 +1,38 @@
+name: Import project bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_url:
+        description: Temporary URL of the project tarball
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and unpack project
+        env:
+          BUNDLE_URL: ${{ inputs.bundle_url }}
+        run: |
+          set -e
+          curl -fsSL --retry 3 -A "Mozilla/5.0" "$BUNDLE_URL" -o /tmp/sachbaat-bundle.tar.gz
+          echo "0f72b87aa666fbeba0a6b5d23eeed309e97f84fdd6b888f280cb54a8e7d29c0e  /tmp/sachbaat-bundle.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/sachbaat-bundle.tar.gz -C .
+          rm -rf .github
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "Udipta Patgiri"
+          git config user.email "udworld6-cell@users.noreply.github.com"
+          git add -A
+          git commit -m "Initial release: SachBaat offline-first health claim checker"
+          git push origin main

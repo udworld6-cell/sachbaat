@@ -5,8 +5,9 @@
 **Built for HackTheCure 2026 by Udipta Patgiri (14, India, solo).**
 Track: **Health Education & Misinformation**
 
-- **Live site:** https://udworld6-cell.github.io/sachbaat/
+- **Live demo (Freebuff Site):** https://sachbaat-acj2dv.freebuff.site/
 - **Repository:** https://github.com/udworld6-cell/sachbaat
+- **Live demo backup (GitHub Pages):** https://udworld6-cell.github.io/sachbaat/
 
 ## What it is
 

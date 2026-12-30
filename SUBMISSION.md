@@ -25,7 +25,8 @@ SachBaat uses plain HTML, CSS and JavaScript, with no frameworks, build step, ex
 ## Links
 
 - Repository: https://github.com/udworld6-cell/sachbaat
-- Live site: https://udworld6-cell.github.io/sachbaat/
+- Live demo: https://sachbaat-acj2dv.freebuff.site/
+- Live demo backup (GitHub Pages): https://udworld6-cell.github.io/sachbaat/
 - Demo video: **[DEMO VIDEO LINK]**
 
 ## Tech list

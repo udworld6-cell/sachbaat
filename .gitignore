@@ -18,3 +18,7 @@ Thumbs.db
 .env.*
 *.pem
 *.key
+
+# Local site deploy staging
+site-deploy/
+deploy.json

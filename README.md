@@ -161,6 +161,8 @@ icons/                  Simple generated PNG icons (192 and 512)
 test/selftest.js        Node self-test, no packages
 README.md               This file
 SUBMISSION.md           Devpost description and submission details
+LICENSE                 MIT licence
+.gitignore              Files kept out of Git
 ```
 
 ## Testing
@@ -185,6 +187,12 @@ SUBMISSION.md           Devpost description and submission details
 - The evidence base is a curated set of 39 common claims, not a full medical encyclopedia. New claims need a reviewed entry in `data/evidence.json`.
 - The app gives health education, not a diagnosis. People should ask a doctor or health worker before changing treatment.
 - Next steps: add more Indian languages and voice support, add more claims with clinician review, and test the wording with first-time smartphone users in India.
+
+## Licence
+
+SachBaat is free and open-source software, released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Udipta Patgiri.
 
 ---
 

@@ -5,6 +5,9 @@
 **Built for HackTheCure 2026 by Udipta Patgiri (14, India, solo).**
 Track: **Health Education & Misinformation**
 
+- **Live site:** https://udworld6-cell.github.io/sachbaat/
+- **Repository:** https://github.com/udworld6-cell/sachbaat
+
 ## What it is
 
 Health misinformation travels fast in family groups, reels and forwards. Claims like "haldi se cancer theek hota hai", "garlic cures high BP" or "raat me pani mat piyo" sound simple and spread easily. SachBaat gives a person a quick, calm way to check the claim before believing it or forwarding it.
